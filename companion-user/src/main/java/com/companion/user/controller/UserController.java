@@ -41,7 +41,7 @@ public class UserController {
                 request.getRole()
         );
 
-        return R.success(convertToResponse(user), "注册成功");
+        return R.success( "注册成功",convertToResponse(user));
     }
 
     /**
@@ -61,11 +61,12 @@ public class UserController {
         String token = jwtUtil.generateToken(user.getId(), user.getUsername(), claims);
 
         return R.success(
-                LoginResponse.builder()
+
+                "登录成功",
+                                LoginResponse.builder()
                         .user(convertToResponse(user))
                         .token(token)
-                        .build(),
-                "登录成功"
+                        .build()
         );
     }
 
@@ -114,7 +115,7 @@ public class UserController {
             return R.fail("更新失败");
         }
 
-        return R.success(null, "更新成功");
+        return R.success("更新成功");
     }
 
     /**
@@ -136,7 +137,7 @@ public class UserController {
             return R.fail("修改密码失败");
         }
 
-        return R.success(null, "密码修改成功");
+        return R.success( "密码修改成功");
     }
 
     /**

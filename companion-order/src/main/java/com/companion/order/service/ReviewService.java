@@ -11,36 +11,37 @@ import java.util.List;
 public interface ReviewService extends IService<Review> {
 
     /**
-     * 获取用户收到的评价
-     *
-     * @param toUserId 被评价者ID
-     * @return 评价列表
+     * 创建评价
      */
-    List<Review> getReviewsByToUserId(Long toUserId);
-
-    /**
-     * 获取用户发出的评价
-     *
-     * @param fromUserId 评价者ID
-     * @return 评价列表
-     */
-    List<Review> getReviewsByFromUserId(Long fromUserId);
+    Review createReview(Review review);
 
     /**
      * 获取订单评价
-     *
-     * @param orderId 订单ID
-     * @return 评价列表
      */
-    List<Review> getReviewsByOrderId(Long orderId);
+    Review getOrderReview(Long orderId);
 
     /**
-     * 更新评价审核状态
-     *
-     * @param id 评价ID
-     * @param auditStatus 审核状态
-     * @param rejectReason 驳回原因（当驳回时）
-     * @return 是否更新成功
+     * 查询用户收到的评价
      */
-    boolean updateAuditStatus(Long id, Integer auditStatus, String rejectReason);
+    List<Review> getReceivedReviews(Long userId);
+
+    /**
+     * 查询用户发出的评价
+     */
+    List<Review> getMyReviews(Long userId);
+
+    /**
+     * 查询待审核的评价
+     */
+    List<Review> getPendingReviews();
+
+    /**
+     * 审核评价
+     */
+    boolean auditReview(Long reviewId, Integer auditStatus, String rejectReason);
+
+    /**
+     * 删除评价
+     */
+    boolean deleteReview(Long reviewId);
 }

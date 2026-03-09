@@ -147,7 +147,7 @@ public class RealNameAuthController {
                     .createTime(auth.getCreateTime())
                     .build();
 
-            return R.success(response, "实名认证已提交，请等待审核");
+            return R.success("实名认证已提交，请等待审核",response);
         } catch (BizException e) {
             log.warn("Submit real name auth failed: {}", e.getMessage());
             return R.fail(e.getCode(), e.getMessage());
@@ -227,7 +227,7 @@ public class RealNameAuthController {
 
             if (success) {
                 String message = status == 1 ? "实名认证已通过" : "实名认证已驳回";
-                return R.success(null, message);
+                return R.success(message);
             } else {
                 return R.fail("审核失败");
             }

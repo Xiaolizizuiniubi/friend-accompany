@@ -1,6 +1,5 @@
 package com.companion.order.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.companion.common.entity.Complaint;
 import com.companion.order.mapper.ComplaintMapper;
@@ -12,48 +11,65 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * 投诉服务实现类
+ * 投诉服务实现
  */
-@Slf4j
 @Service
+@Slf4j
 public class ComplaintServiceImpl extends ServiceImpl<ComplaintMapper, Complaint> implements ComplaintService {
 
     @Override
-    public List<Complaint> getComplaintsByFromUserId(Long fromUserId) {
-        QueryWrapper<Complaint> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("from_user_id", fromUserId);
-        queryWrapper.orderByDesc("create_time");
-        return list(queryWrapper);
+    public Complaint createComplaint(Complaint complaint) {
+        complaint.setCreateTime(LocalDateTime.now());
+        complaint.setStatus(0); // 默认待处理
+        this.save(complaint);
+        log.info("投诉已创建: order_id={}, from_user_id={}, to_user_id={}", 
+                complaint.getOrderId(), complaint.getFromUserId(), complaint.getToUserId());
+        return complaint;
     }
 
     @Override
-    public List<Complaint> getComplaintsByToUserId(Long toUserId) {
-        QueryWrapper<Complaint> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("to_user_id", toUserId);
-        queryWrapper.orderByDesc("create_time");
-        return list(queryWrapper);
+    public Complaint getOrderComplaint(Long orderId) {
+        return this.baseMapper.selectByOrderId(orderId);
     }
 
     @Override
-    public List<Complaint> getComplaintsByOrderId(Long orderId) {
-        QueryWrapper<Complaint> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("order_id", orderId);
-        queryWrapper.orderByDesc("create_time");
-        return list(queryWrapper);
+    public List<Complaint> getMyComplaints(Long userId) {
+        return this.baseMapper.selectByFromUserId(userId);
     }
 
     @Override
-    public boolean handleComplaint(Long id, Integer result, String remark, Long handlerId) {
-        Complaint complaint = new Complaint();
-        complaint.setId(id);
+    public List<Complaint> getReceivedComplaints(Long userId) {
+        return this.baseMapper.selectByToUserId(userId);
+    }
+
+    @Override
+    public List<Complaint> getPendingComplaints() {
+        return this.baseMapper.selectPendingComplaints();
+    }
+
+    @Override
+    public boolean handleComplaint(Long complaintId, Integer result, String remark, Long handlerId) {
+        Complaint complaint = this.getById(complaintId);
+        if (complaint == null) {
+            log.warn("投诉不存在: {}", complaintId);
+            return false;
+        }
+        complaint.setStatus(1); // 已处理
         complaint.setResult(result);
         complaint.setRemark(remark);
         complaint.setHandlerId(handlerId);
-        complaint.setStatus(1);  // 标记为已处理
         complaint.setHandleTime(LocalDateTime.now());
-        complaint.setUpdateTime(LocalDateTime.now());
-        boolean updateResult = updateById(complaint);
-        log.info("投诉{}已处理，处理结果为{}", id, result);
-        return updateResult;
+        this.updateById(complaint);
+        log.info("投诉已处理: complaintId={}, result={}", complaintId, result);
+        return true;
+    }
+
+    @Override
+    public boolean deleteComplaint(Long complaintId) {
+        boolean result = this.removeById(complaintId);
+        if (result) {
+            log.info("投诉已删除: {}", complaintId);
+        }
+        return result;
     }
 }

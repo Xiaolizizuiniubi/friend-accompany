@@ -11,37 +11,37 @@ import java.util.List;
 public interface ComplaintService extends IService<Complaint> {
 
     /**
-     * 获取投诉者的投诉列表
-     *
-     * @param fromUserId 投诉者ID
-     * @return 投诉列表
+     * 创建投诉
      */
-    List<Complaint> getComplaintsByFromUserId(Long fromUserId);
+    Complaint createComplaint(Complaint complaint);
 
     /**
-     * 获取被投诉者的投诉列表
-     *
-     * @param toUserId 被投诉者ID
-     * @return 投诉列表
+     * 获取订单投诉
      */
-    List<Complaint> getComplaintsByToUserId(Long toUserId);
+    Complaint getOrderComplaint(Long orderId);
 
     /**
-     * 获取订单相关投诉
-     *
-     * @param orderId 订单ID
-     * @return 投诉列表
+     * 查询用户发出的投诉
      */
-    List<Complaint> getComplaintsByOrderId(Long orderId);
+    List<Complaint> getMyComplaints(Long userId);
+
+    /**
+     * 查询用户收到的投诉
+     */
+    List<Complaint> getReceivedComplaints(Long userId);
+
+    /**
+     * 查询待处理的投诉
+     */
+    List<Complaint> getPendingComplaints();
 
     /**
      * 处理投诉
-     *
-     * @param id 投诉ID
-     * @param result 处理结果（1-支持投诉方，2-支持被投诉方，3-两方调解）
-     * @param remark 处理备注
-     * @param handlerId 处理员ID
-     * @return 是否处理成功
      */
-    boolean handleComplaint(Long id, Integer result, String remark, Long handlerId);
+    boolean handleComplaint(Long complaintId, Integer result, String remark, Long handlerId);
+
+    /**
+     * 删除投诉
+     */
+    boolean deleteComplaint(Long complaintId);
 }

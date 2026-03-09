@@ -11,26 +11,22 @@ import java.util.List;
 public interface OrderTrackService extends IService<OrderTrack> {
 
     /**
-     * 获取订单轨迹列表
-     *
-     * @param orderId 订单ID
-     * @return 轨迹列表
+     * 添加轨迹记录
      */
-    List<OrderTrack> getTracksByOrderId(Long orderId);
+    OrderTrack addTrack(OrderTrack track);
 
     /**
-     * 添加轨迹点
-     *
-     * @param track 轨迹数据
-     * @return 是否添加成功
+     * 查询订单轨迹列表
      */
-    boolean addTrack(OrderTrack track);
+    List<OrderTrack> getOrderTracks(Long orderId);
 
     /**
-     * 检查是否离开围栏（超15分钟）
-     *
-     * @param orderId 订单ID
-     * @return 是否离开围栏
+     * 查询围栏外的轨迹
      */
-    boolean checkFenceViolation(Long orderId);
+    List<OrderTrack> getOutOfFenceTracks(Long orderId);
+
+    /**
+     * 检查是否在围栏内
+     */
+    boolean isInFence(Long orderId, Double latitude, Double longitude);
 }

@@ -53,11 +53,22 @@ public class R<T> {
     /**
      * 成功返回，自定义消息
      */
-    public static <T> R<T> success(T data, String message) {
+    public static <T> R<T> success( String message,T data) {
         return R.<T>builder()
                 .code(200)
                 .message(message)
                 .data(data)
+                .build();
+    }
+
+        /**
+     * 成功返回，自定义消息
+     */
+    public static <T> R<T> success( String message) {
+        return R.<T>builder()
+                .code(200)
+                .message(message)
+                .data(null)
                 .build();
     }
 
@@ -109,5 +120,12 @@ public class R<T> {
                 .code(403)
                 .message(message)
                 .build();
+    }
+
+    /**
+     * 检查是否成功
+     */
+    public boolean isSuccess() {
+        return this.code != null && this.code == 200;
     }
 }

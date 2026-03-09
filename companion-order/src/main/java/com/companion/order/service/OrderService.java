@@ -11,35 +11,42 @@ import java.util.List;
 public interface OrderService extends IService<Order> {
 
     /**
-     * 获取订单列表
-     *
-     * @param buyerId 购买者ID
-     * @return 订单列表
+     * 创建订单
      */
-    List<Order> getOrdersByBuyerId(Long buyerId);
+    Order createOrder(Order order);
 
     /**
-     * 获取提供者的订单列表
-     *
-     * @param providerId 提供者ID
-     * @return 订单列表
+     * 获取订单详情
      */
-    List<Order> getOrdersByProviderId(Long providerId);
-
-    /**
-     * 根据订单号获取订单
-     *
-     * @param orderNo 订单号
-     * @return 订单信息
-     */
-    Order getByOrderNo(String orderNo);
+    Order getOrderDetail(Long orderId);
 
     /**
      * 更新订单状态
-     *
-     * @param id 订单ID
-     * @param status 新状态
-     * @return 是否更新成功
      */
-    boolean updateStatus(Long id, Integer status);
+    boolean updateOrderStatus(Long orderId, Integer status);
+
+    /**
+     * 查询用户订单列表
+     */
+    List<Order> getUserOrders(Long userId);
+
+    /**
+     * 查询指定状态的订单
+     */
+    List<Order> getOrdersByStatus(Integer status);
+
+    /**
+     * 取消订单
+     */
+    boolean cancelOrder(Long orderId, String cancelReason);
+
+    /**
+     * 检查订单号是否存在
+     */
+    boolean orderNoExists(String orderNo);
+
+    /**
+     * 生成唯一的订单号
+     */
+    String generateOrderNo();
 }

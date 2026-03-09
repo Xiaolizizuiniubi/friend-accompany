@@ -116,7 +116,7 @@ public class AgreementSignController {
                     .message("协议签署成功")
                     .build();
 
-            return R.success(response, "协议签署成功");
+            return R.success( "协议签署成功",response);
         } catch (BizException e) {
             log.warn("Sign agreement failed: {}", e.getMessage());
             return R.fail(e.getCode(), e.getMessage());
