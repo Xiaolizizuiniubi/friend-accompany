@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: companion-payment
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/companion_db?useUnicode=true&characterEncoding=utf8mb4&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 2
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.companion.common.entity,com.companion.payment.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+
+server:
+  port: 8083
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    root: INFO
+    com.companion: DEBUG

@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: companion-user
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/companion_db?useUnicode=true&characterEncoding=utf8mb4&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 30000ms
+    jedis:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.companion.common.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+jwt:
+  secret: companion-platform-secret-key-2024-2025-2026
+  expiration: 86400000
+
+# 文件上传配置
+file:
+  upload:
+    base-path: uploads
+    url-prefix: /static/uploads
+
+logging:
+  level:
+    root: INFO
+    com.companion: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/companion-user.log

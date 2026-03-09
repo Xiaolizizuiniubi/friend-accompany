@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: companion-gateway
+  profiles:
+    active: dev
+  cloud:
+    gateway:
+      routes:
+        # 用户服务路由
+        - id: companion-user
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/v1/users/**
+          filters:
+            - StripPrefix=0
+
+        # 订单服务路由
+        - id: companion-order
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/v1/orders/**
+          filters:
+            - StripPrefix=0
+
+        # 支付服务路由
+        - id: companion-payment
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/v1/payments/**
+          filters:
+            - StripPrefix=0
+
+      # 全局配置
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: 10
+            redis-rate-limiter.burstCapacity: 20
+            key-resolver: '#{@userKeyResolver}'
+
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG
+    com.companion: DEBUG
